@@ -307,6 +307,202 @@
         "facebook": null,
         "instagram": null
       }
+    },
+
+{
+  "id": "mem-002",
+  "slug": "khaldoun-alrfaei",
+  "order": 2,
+  "active": true,
+  "featured": true,
+
+  "photo": "assets/images/members/khaldoun.png",
+  "photo_position": "center top",
+
+  "name": {
+    "ar": "خلدون الرفاعي",
+    "fr": "Khaldoun ALRFAAI"
+  },
+
+  "role": {
+    "ar": "شريك مؤسِّس لجمعية «الملتقى السوري السويسري» — مشغّل آلات CNC تقني، وناشط في الحوار بين الثقافات",
+    "fr": "Cofondateur de l'association Rencontre Syrienne-Suisse — Opérateur CNC technique, actif dans le dialogue interculturel"
+  },
+
+  "nationality": {
+    "ar": "سوري",
+    "fr": "Syrien"
+  },
+
+  "origin": {
+    "ar": "سوريا",
+    "fr": "Syrie"
+  },
+
+  "location": {
+    "ar": "دوليمون، سويسرا",
+    "fr": "Delémont, Suisse"
+  },
+
+  "birth_year": 1980,
+
+  "contact": {
+    "email": null,
+    "phone": null,
+    "linkedin": null,
+    "website": null
+  },
+
+  "languages": [
+    {
+      "name": { "ar": "العربية", "fr": "Arabe" },
+      "level": "native"
+    },
+    {
+      "name": { "ar": "الفرنسية", "fr": "Français" },
+      "level": "fluent"
     }
+  ],
+
+  "bio": {
+    "short": {
+      "ar": "مشغّل آلات CNC تقني وشريك مؤسِّس لجمعية «الملتقى السوري السويسري». من مواليد سوريا عام 1980، لجأ إلى سويسرا عام 2011 حيث أعاد بناء حياته من الصفر، ويؤمن بأن العمل والالتزام والكرامة الإنسانية قيم أساسية لبناء حياة ناجحة.",
+      "fr": "Opérateur CNC technique et cofondateur de l'association Rencontre Syrienne-Suisse. Né en Syrie en 1980, il s'est réfugié en Suisse en 2011 où il a reconstruit sa vie à zéro. Il est convaincu que le travail, l'engagement et la dignité humaine sont des valeurs essentielles à la construction d'une vie réussie."
+    },
+    "full": {
+      "ar": "خلدون الرفاعي مشغّل آلات CNC تقني وشريك مؤسِّس لجمعية «الملتقى السوري السويسري». وُلد في سوريا عام 1980 ونشأ في أسرة مثقفة ومتعلمة. بعد حصوله على شهادة البكالوريا، انتقل إلى دمشق لمتابعة دراسته، ثم عمل في محطة تشرين الحرارية كمشغّل رئيسي، قبل أن يترك منصبه وفقاً لقناعاته ومبادئه الأخلاقية خلال الثورة السورية.\n\nفي عام 2011، تزوج من أنيسة. ومع تدهور الوضع الأمني في سوريا، اضطر إلى مغادرة بلده واللجوء إلى سويسرا، حيث أعاد بناء حياته من الصفر. تعلّم اللغة الفرنسية في وقت قصير، ثم تابع تدريباً مهنياً لمدة سنة ونصف في مجال CNC Technical Mechanic Operator. بعد ذلك، بدأ مسيرته المهنية في القطاع الصناعي وتابع تطوير خبرته في عدة شركات سويسرية.\n\nوبالتوازي مع نشاطه المهني، أسّس مع زوجته أنيسة الجمعية، بهدف تعزيز الحوار والتفاهم الثقافي والاجتماعي بين المجتمعين السوري والسويسري، والمساهمة في تقديم صورة إيجابية عن السوريين.",
+      "fr": "Khaldoun ALRFAAI est opérateur CNC technique et cofondateur de l'association Rencontre Syrienne-Suisse. Né en Syrie en 1980, il a grandi dans une famille cultivée et instruite. Après avoir obtenu son baccalauréat, il s'est installé à Damas pour poursuivre ses études, puis a travaillé à la centrale thermique de Tichrine en tant qu'opérateur principal, avant de quitter son poste en accord avec ses convictions et ses principes moraux durant la révolution syrienne.\n\nEn 2011, il épouse Anissa. Face à l'aggravation de la situation sécuritaire en Syrie, il est contraint de quitter son pays et de trouver refuge en Suisse, où il recommence sa vie à zéro. Il apprend le français en peu de temps, puis suit une formation professionnelle d'un an et demi en CNC Technical Mechanic Operator. Il entame ensuite son parcours professionnel dans le secteur industriel et continue à développer son expérience au sein de plusieurs entreprises suisses.\n\nParallèlement à son activité professionnelle, il fonde avec son épouse Anissa l'association, dans le but de renforcer le dialogue et la compréhension culturelle et sociale entre les communautés syrienne et suisse, tout en contribuant à transmettre une image positive des Syriens."
+    }
+  },
+
+  "bio_sections": [
+    {
+      "id": "career",
+      "title": { "ar": "المسار المهني", "fr": "Parcours professionnel" },
+      "content": {
+        "ar": "عمل خلدون الرفاعي في محطة تشرين الحرارية كمشغّل رئيسي في سوريا. وبعد لجوئه إلى سويسرا، تعلّم اللغة الفرنسية في وقت قصير، ثم تابع تدريباً مهنياً لمدة سنة ونصف في مجال CNC Technical Mechanic Operator.\n\nبعد إتمام تدريبه، انطلق في مسيرته المهنية ضمن القطاع الصناعي، وتابع تطوير خبراته عبر العمل في عدة شركات سويسرية.",
+        "fr": "Khaldoun ALRFAAI a travaillé à la centrale thermique de Tichrine en tant qu'opérateur principal en Syrie. Après son exil en Suisse, il a appris le français en peu de temps, puis a suivi une formation professionnelle d'un an et demi en CNC Technical Mechanic Operator.\n\nÀ l'issue de sa formation, il a entamé son parcours professionnel dans le secteur industriel et continue à développer son expérience au sein de plusieurs entreprises suisses."
+      }
+    },
+    {
+      "id": "personal",
+      "title": { "ar": "المسار الشخصي — من سوريا إلى سويسرا", "fr": "Parcours personnel — De la Syrie à la Suisse" },
+      "content": {
+        "ar": "وُلد خلدون الرفاعي في سوريا عام 1980 ونشأ في أسرة مثقفة ومتعلمة. بعد حصوله على شهادة البكالوريا، انتقل إلى دمشق لمتابعة دراسته. في عام 2011، تزوج من أنيسة.\n\nومع تدهور الوضع الأمني في سوريا، اضطر إلى مغادرة بلده واللجوء إلى سويسرا، حيث أعاد بناء حياته من الصفر. وقد ترك منصبه في محطة تشرين الحرارية وفقاً لقناعاته ومبادئه الأخلاقية خلال الثورة السورية.",
+        "fr": "Né en Syrie en 1980, Khaldoun ALRFAAI a grandi dans une famille cultivée et instruite. Après avoir obtenu son baccalauréat, il s'est installé à Damas pour poursuivre ses études. En 2011, il épouse Anissa.\n\nFace à l'aggravation de la situation sécuritaire en Syrie, il est contraint de quitter son pays et de trouver refuge en Suisse, où il recommence sa vie à zéro. Il avait quitté son poste à la centrale thermique de Tichrine en accord avec ses convictions et ses principes moraux durant la révolution syrienne."
+      }
+    },
+    {
+      "id": "vision",
+      "title": { "ar": "الرؤية والالتزام", "fr": "Vision et engagement" },
+      "content": {
+        "ar": "يؤمن خلدون الرفاعي بأن العمل والالتزام والكرامة الإنسانية قيم أساسية لبناء حياة ناجحة. ويرى أن الاندماج الحقيقي لا يعني التخلي عن الجذور أو الهوية، بل القدرة على التوفيق بين التمسك بالوطن الأم واحترام المجتمع الذي نعيش فيه.\n\nومن خلال تأسيسه الجمعية مع زوجته أنيسة، يسعى إلى تعزيز الحوار والتفاهم الثقافي والاجتماعي بين المجتمعين السوري والسويسري، والمساهمة في تقديم صورة إيجابية عن السوريين.\n\nويقول: «قد يُبعدنا المنفى عن وطننا، لكنه لن يتمكن أبداً من انتزاع الوطن من قلوبنا».",
+        "fr": "Khaldoun ALRFAAI est convaincu que le travail, l'engagement et la dignité humaine sont des valeurs essentielles à la construction d'une vie réussie. Pour lui, une véritable intégration ne signifie pas renoncer à ses racines ni à son identité, mais savoir concilier son attachement à son pays d'origine avec le respect de la société dans laquelle on vit.\n\nÀ travers la fondation de l'association avec son épouse Anissa, il cherche à renforcer le dialogue et la compréhension culturelle et sociale entre les communautés syrienne et suisse, tout en contribuant à transmettre une image positive des Syriens.\n\nIl déclare : « L'exil peut nous éloigner de notre patrie, mais il ne pourra jamais arracher la patrie de nos cœurs. »"
+      }
+    }
+  ],
+
+  "education": [
+    {
+      "id": "edu-002",
+      "degree": { "ar": "شهادة البكالوريا", "fr": "Baccalauréat" },
+      "institution": null,
+      "field": null,
+      "year_start": null,
+      "year_end": null,
+      "location": { "ar": "سوريا", "fr": "Syrie" },
+      "description": null,
+      "certificate_url": null
+    },
+    {
+      "id": "edu-003",
+      "degree": { "ar": "تدريب مهني — مشغّل آلات CNC التقني", "fr": "Formation professionnelle — CNC Technical Mechanic Operator" },
+      "institution": null,
+      "field": { "ar": "الميكانيكا التقنية CNC", "fr": "Mécanique technique CNC" },
+      "year_start": null,
+      "year_end": null,
+      "location": { "ar": "سويسرا", "fr": "Suisse" },
+      "description": {
+        "ar": "تدريب مهني لمدة سنة ونصف.",
+        "fr": "Formation professionnelle d'une durée d'un an et demi."
+      },
+      "certificate_url": null
+    }
+  ],
+
+  "experience": [
+    {
+      "id": "exp-004",
+      "position": { "ar": "مشغّل رئيسي", "fr": "Opérateur principal" },
+      "company": { "ar": "محطة تشرين الحرارية", "fr": "Centrale thermique de Tichrine" },
+      "year_start": null,
+      "year_end": null,
+      "current": false,
+      "location": { "ar": "سوريا", "fr": "Syrie" },
+      "description": {
+        "ar": "العمل كمشغّل رئيسي في المحطة حتى ترك المنصب وفقاً للقناعات والمبادئ الأخلاقية خلال الثورة السورية.",
+        "fr": "A travaillé comme opérateur principal à la centrale, avant de quitter son poste en accord avec ses convictions et ses principes moraux durant la révolution syrienne."
+      }
+    },
+    {
+      "id": "exp-005",
+      "position": { "ar": "مشغّل آلات CNC تقني", "fr": "Opérateur CNC technique" },
+      "company": { "ar": "عدة شركات سويسرية في القطاع الصناعي", "fr": "Plusieurs entreprises suisses du secteur industriel" },
+      "year_start": null,
+      "year_end": null,
+      "current": true,
+      "location": { "ar": "سويسرا", "fr": "Suisse" },
+      "description": {
+        "ar": "تطوير الخبرة المهنية في القطاع الصناعي ضمن عدة شركات سويسرية.",
+        "fr": "Développement de l'expérience professionnelle dans le secteur industriel au sein de plusieurs entreprises suisses."
+      }
+    },
+    {
+      "id": "exp-006",
+      "position": { "ar": "شريك مؤسِّس", "fr": "Cofondateur" },
+      "company": { "ar": "جمعية «الملتقى السوري السويسري»", "fr": "Association Rencontre Syrienne-Suisse" },
+      "year_start": null,
+      "year_end": null,
+      "current": true,
+      "location": { "ar": "سويسرا", "fr": "Suisse" },
+      "description": {
+        "ar": "المشاركة في تأسيس الجمعية مع زوجته أنيسة، بهدف تعزيز الحوار والتفاهم الثقافي والاجتماعي بين المجتمعين السوري والسويسري.",
+        "fr": "Participation à la fondation de l'association avec son épouse Anissa, dans le but de renforcer le dialogue et la compréhension culturelle et sociale entre les communautés syrienne et suisse."
+      }
+    }
+  ],
+
+  "publications": [],
+  "certifications": [],
+  "projects": [],
+
+  "skills": [
+    {
+      "name": { "ar": "تشغيل آلات CNC التقنية", "fr": "Opération CNC technique" },
+      "level": "expert"
+    },
+    {
+      "name": { "ar": "العمل الصناعي", "fr": "Travail industriel" },
+      "level": "expert"
+    },
+    {
+      "name": { "ar": "الحوار بين الثقافات", "fr": "Dialogue interculturel" },
+      "level": "advanced"
+    },
+    {
+      "name": { "ar": "العمل المجتمعي والثقافي", "fr": "Engagement communautaire et culturel" },
+      "level": "advanced"
+    }
+  ],
+
+  "social": {
+    "linkedin": null,
+    "github": null,
+    "twitter": null,
+    "facebook": null,
+    "instagram": null
+  }
+}
+    
   ]
 }
