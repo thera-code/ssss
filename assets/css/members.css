@@ -109,7 +109,7 @@
   pointer-events: none;
 }
 .member-card:hover .member-photo {
-  transform: translateX(-50%) translateY(-8px) scale(1.04);
+  transform: translateX(-50%) translateY(-4px) scale(1.02);
 }
 
 /* Card content */
