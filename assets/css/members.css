@@ -56,13 +56,15 @@
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 110px 24px 24px;
+  padding: 130px 24px 24px;
   text-align: center;
   overflow: visible;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.35s,
               border-color 0.35s;
 }
+
+   
 .member-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
