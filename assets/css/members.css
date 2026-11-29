@@ -530,6 +530,6 @@
   .members-header,
   .members-section,
   .member-profile { padding-inline: 20px; }
-  .member-photo { width: 160px; height: 180px; top: -90px; }
-  .member-card { padding: 100px 20px 20px; }
+  .member-photo { width: 150px; height: 210px; top: -55px; }
+.member-card { padding: 115px 20px 20px; }
 }
