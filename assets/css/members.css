@@ -199,6 +199,10 @@
   background-color: var(--bg-alt);
   border-radius: var(--radius);
   filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.12));
+
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+}
 }
 .profile-info h1 {
   font-size: clamp(1.8rem, 3.5vw, 2.5rem);
