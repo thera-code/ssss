@@ -181,226 +181,222 @@ function renderAboutHeader() {
 /* ═══════════════════════════════════════════════════════════════
    صفحة العضو — التفاصيل الكاملة
    ═══════════════════════════════════════════════════════════════ */
-function renderProfile(container) {
-  const slug = new URLSearchParams(location.search).get('slug');
-  if (!slug) {
-    container.innerHTML = `<div class="member-empty">${s('notSelected')}</div>`;
-    return;
-  }
+       function renderProfile(container) {
+  try {
+    /* قراءة الـ slug من الرابط */
+    const params = new URLSearchParams(location.search);
+    let slug = params.get('slug') || params.get('id');
+    
+    /* لو الرابط هو #anisa-alrefaei-roomieh (hash fallback) */
+    if (!slug && location.hash) {
+      slug = location.hash.replace(/^#/, '');
+    }
 
-  const member = (data.members || []).find(m => m.slug === slug || m.id === slug);
-  if (!member) {
-    container.innerHTML = `<div class="member-empty">${s('memberNotFound')}</div>`;
-    return;
-  }
+    /* لا يوجد slug — جرّب أول عضو */
+    if (!slug) {
+      if (data.members && data.members.length > 0) {
+        slug = data.members[0].slug || data.members[0].id;
+      } else {
+        container.innerHTML = `<div class="member-empty">${s('notSelected')}</div>`;
+        return;
+      }
+    }
 
-  const name = t(member.name);
-  const role = t(member.role);
-  const nationality = t(member.nationality);
-  const origin = t(member.origin);
-  const location = t(member.location);
-  const bioFull = t(member.bio?.full) || t(member.bio?.short);
-  const photo = member.photo
-    ? `background-image:url('${esc(member.photo)}');background-position:${esc(member.photo_position || 'center bottom')}`
-    : `background:linear-gradient(135deg, var(--accent-soft), var(--bg-alt))`;
+    /* البحث عن العضو */
+    const member = (data.members || []).find(m => m.slug === slug || m.id === slug);
+    if (!member) {
+      container.innerHTML = `<div class="member-empty">
+        ${s('memberNotFound')}<br><br>
+        <a href="about.html" style="color:var(--accent);font-weight:700">← ${s('back')}</a>
+      </div>`;
+      return;
+    }
 
-  const locIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/><circle cx="12" cy="10" r="3"/></svg>`;
-  const flagIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
-  const homeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
+    /* كل المتغيرات مع قيم افتراضية آمنة */
+    const name        = t(member.name) || '';
+    const role        = t(member.role) || '';
+    const nationality = t(member.nationality) || '';
+    const origin      = t(member.origin) || '';
+    const location_   = t(member.location) || '';
+    const bioFull     = t(member.bio?.full) || t(member.bio?.short) || '';
+    const photo = member.photo
+      ? `background-image:url('${esc(member.photo)}');background-position:${esc(member.photo_position || 'center bottom')}`
+      : `background:linear-gradient(135deg, var(--accent-soft), var(--bg-alt))`;
 
-  let html = `
-    <a href="about.html" class="back-btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      <span>${esc(s('back'))}</span>
-    </a>
+    const locIcon  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/><circle cx="12" cy="10" r="3"/></svg>`;
+    const flagIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    const homeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
 
-    <header class="profile-header">
-      <div class="profile-photo" style="${photo}"></div>
-      <div class="profile-info">
-        <h1>${esc(name)}</h1>
-        ${role ? `<div class="profile-role">${esc(role)}</div>` : ''}
-        <div class="profile-meta">
-          ${nationality ? `<span>${flagIcon}${esc(nationality)}</span>` : ''}
-          ${origin ? `<span>${locIcon}${esc(origin)}</span>` : ''}
-          ${location ? `<span>${homeIcon}${esc(location)}</span>` : ''}
+    let html = `
+      <a href="about.html" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>${esc(s('back'))}</span>
+      </a>
+      <header class="profile-header">
+        <div class="profile-photo" style="${photo}"></div>
+        <div class="profile-info">
+          <h1>${esc(name)}</h1>
+          ${role ? `<div class="profile-role">${esc(role)}</div>` : ''}
+          <div class="profile-meta">
+            ${nationality ? `<span>${flagIcon}${esc(nationality)}</span>` : ''}
+            ${origin ? `<span>${locIcon}${esc(origin)}</span>` : ''}
+            ${location_ ? `<span>${homeIcon}${esc(location_)}</span>` : ''}
+          </div>
         </div>
-      </div>
-    </header>
-  `;
+      </header>`;
 
-  if (bioFull) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('about'))}</h2>
-      ${paragraphs(bioFull)}
-    </section>`;
-  }
+    if (bioFull) {
+      html += `<section class="profile-section"><h2>${esc(s('about'))}</h2>${paragraphs(bioFull)}</section>`;
+    }
 
-  if (hasValue(member.bio_sections)) {
-    member.bio_sections.forEach(sec => {
-      const title = t(sec.title);
-      const content = t(sec.content);
-      if (!content) return;
-      html += `<section class="profile-section">
-        <h2>${esc(title)}</h2>
-        ${paragraphs(content)}
-      </section>`;
+    if (hasValue(member.bio_sections)) {
+      member.bio_sections.forEach(sec => {
+        const title = t(sec.title);
+        const content = t(sec.content);
+        if (!content) return;
+        html += `<section class="profile-section"><h2>${esc(title)}</h2>${paragraphs(content)}</section>`;
+      });
+    }
+
+    if (hasValue(member.experience)) {
+      html += `<section class="profile-section"><h2>${esc(s('experience'))}</h2><div class="timeline">`;
+      html += member.experience.map(e => {
+        const pos = t(e.position);
+        const comp = t(e.company);
+        const loc = t(e.location);
+        const desc = t(e.description);
+        const yrs = formatYears(e.year_start, e.year_end, e.current);
+        const org = [comp, loc].filter(Boolean).join(' · ');
+        return `<div class="timeline-item">
+          ${yrs ? `<div class="timeline-year">${esc(yrs)}</div>` : ''}
+          <div class="timeline-title">${esc(pos)}</div>
+          ${org ? `<div class="timeline-org">${esc(org)}</div>` : ''}
+          ${desc ? `<div class="timeline-desc">${esc(desc)}</div>` : ''}
+        </div>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    if (hasValue(member.education)) {
+      html += `<section class="profile-section"><h2>${esc(s('education'))}</h2><div class="timeline">`;
+      html += member.education.map(e => {
+        const deg = t(e.degree);
+        const inst = t(e.institution);
+        const field = t(e.field);
+        const loc = t(e.location);
+        const yrs = formatYears(e.year_start, e.year_end, false);
+        const org = [inst, loc].filter(Boolean).join(' · ');
+        return `<div class="timeline-item">
+          ${yrs ? `<div class="timeline-year">${esc(yrs)}</div>` : ''}
+          <div class="timeline-title">${esc(deg)}</div>
+          ${org ? `<div class="timeline-org">${esc(org)}</div>` : ''}
+          ${field ? `<div class="timeline-desc">${esc(field)}</div>` : ''}
+        </div>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    if (hasValue(member.publications)) {
+      html += `<section class="profile-section"><h2>${esc(s('publications'))}</h2><div class="publications-list">`;
+      html += member.publications.map(p => {
+        const title = t(p.title);
+        const pub = t(p.publisher);
+        const loc = t(p.location);
+        const meta = [pub, loc, p.year].filter(Boolean).join(' · ');
+        const collabs = (p.collaborators || []).map(c => t(c.name)).filter(Boolean);
+        return `<div class="publication-item">
+          <div class="publication-title">${esc(title)}</div>
+          ${meta ? `<div class="publication-meta">${esc(meta)}</div>` : ''}
+          ${collabs.length ? `<div class="publication-collab">${esc(s('with'))}: ${collabs.map(esc).join('، ')}</div>` : ''}
+        </div>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    if (hasValue(member.projects)) {
+      html += `<section class="profile-section"><h2>${esc(s('projects'))}</h2><div class="projects-grid">`;
+      html += member.projects.map(p => {
+        const title = t(p.title);
+        const short = t(p.short);
+        const full = t(p.full);
+        const status = STATUS_PROJ[p.status]?.[currentLang] || '';
+        const awards = (p.awards || []).map(a => t(a.name)).filter(Boolean);
+        const pid = esc(p.id || 'proj-' + Math.random().toString(36).slice(2, 8));
+        return `<div class="project-card">
+          ${p.image ? `<div class="project-cover" style="background-image:url('${esc(p.image)}')"></div>` : ''}
+          <div class="project-body">
+            <div class="project-title">${esc(title)}</div>
+            ${status ? `<span class="project-status ${esc(p.status)}">${esc(status)}</span>` : ''}
+            ${short ? `<p class="project-short">${esc(short)}</p>` : ''}
+            ${full ? `<span class="project-toggle" data-toggle="${pid}">${esc(s('readMore'))} ↓</span>` : ''}
+            ${full ? `<div class="project-full" id="proj-${pid}">
+              ${paragraphs(full)}
+              ${awards.length ? `<div class="project-award">🏆 ${awards.map(esc).join(' · ')}</div>` : ''}
+            </div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    if (hasValue(member.skills)) {
+      html += `<section class="profile-section"><h2>${esc(s('skills'))}</h2><div class="skills-wrap">`;
+      html += member.skills.map(sk => {
+        const nm = t(sk.name);
+        const lv = LEVELS_SKILL[sk.level]?.[currentLang] || '';
+        return `<span class="skill-badge">${esc(nm)}${lv ? `<span class="skill-level">${esc(lv)}</span>` : ''}</span>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    if (hasValue(member.languages)) {
+      html += `<section class="profile-section"><h2>${esc(s('languages'))}</h2><div class="languages-list">`;
+      html += member.languages.map(l => {
+        const nm = t(l.name);
+        const lv = LEVELS_LANG[l.level]?.[currentLang] || '';
+        return `<span class="lang-chip"><strong>${esc(nm)}</strong>${lv ? ` · ${esc(lv)}` : ''}</span>`;
+      }).join('');
+      html += `</div></section>`;
+    }
+
+    const social = member.social || {};
+    const contact = member.contact || {};
+    const links = [];
+    if (contact.email) links.push({ href: `mailto:${contact.email}`, label: contact.email });
+    if (contact.website) links.push({ href: contact.website, label: contact.website });
+    ['linkedin','github','twitter','facebook','instagram'].forEach(k => {
+      if (social[k]) links.push({ href: social[k], label: k[0].toUpperCase() + k.slice(1) });
     });
-  }
 
-  if (hasValue(member.experience)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('experience'))}</h2>
-      <div class="timeline">
-        ${member.experience.map(e => {
-          const pos = t(e.position);
-          const comp = t(e.company);
-          const loc = t(e.location);
-          const desc = t(e.description);
-          const yrs = formatYears(e.year_start, e.year_end, e.current);
-          const org = [comp, loc].filter(Boolean).join(' · ');
-          return `<div class="timeline-item">
-            ${yrs ? `<div class="timeline-year">${esc(yrs)}</div>` : ''}
-            <div class="timeline-title">${esc(pos)}</div>
-            ${org ? `<div class="timeline-org">${esc(org)}</div>` : ''}
-            ${desc ? `<div class="timeline-desc">${esc(desc)}</div>` : ''}
-          </div>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
+    if (links.length) {
+      html += `<section class="profile-section"><h2>${esc(s('contact'))}</h2><div class="contact-row">`;
+      html += links.map(c => `<a href="${esc(c.href)}" target="_blank" rel="noopener" class="contact-btn">${esc(c.label)}</a>`).join('');
+      html += `</div></section>`;
+    }
 
-  if (hasValue(member.education)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('education'))}</h2>
-      <div class="timeline">
-        ${member.education.map(e => {
-          const deg = t(e.degree);
-          const inst = t(e.institution);
-          const field = t(e.field);
-          const loc = t(e.location);
-          const yrs = formatYears(e.year_start, e.year_end, false);
-          const org = [inst, loc].filter(Boolean).join(' · ');
-          return `<div class="timeline-item">
-            ${yrs ? `<div class="timeline-year">${esc(yrs)}</div>` : ''}
-            <div class="timeline-title">${esc(deg)}</div>
-            ${org ? `<div class="timeline-org">${esc(org)}</div>` : ''}
-            ${field ? `<div class="timeline-desc">${esc(field)}</div>` : ''}
-          </div>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
+    container.innerHTML = html;
 
-  if (hasValue(member.publications)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('publications'))}</h2>
-      <div class="publications-list">
-        ${member.publications.map(p => {
-          const title = t(p.title);
-          const pub = t(p.publisher);
-          const loc = t(p.location);
-          const meta = [pub, loc, p.year].filter(Boolean).join(' · ');
-          const collabs = (p.collaborators || []).map(c => t(c.name)).filter(Boolean);
-          return `<div class="publication-item">
-            <div class="publication-title">${esc(title)}</div>
-            ${meta ? `<div class="publication-meta">${esc(meta)}</div>` : ''}
-            ${collabs.length ? `<div class="publication-collab">${esc(s('with'))}: ${collabs.map(esc).join('، ')}</div>` : ''}
-          </div>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
-
-  if (hasValue(member.projects)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('projects'))}</h2>
-      <div class="projects-grid">
-        ${member.projects.map(p => {
-          const title = t(p.title);
-          const short = t(p.short);
-          const full = t(p.full);
-          const status = STATUS_PROJ[p.status]?.[currentLang] || '';
-          const awards = (p.awards || []).map(a => t(a.name)).filter(Boolean);
-          const pid = esc(p.id);
-          return `<div class="project-card">
-            ${p.image ? `<div class="project-cover" style="background-image:url('${esc(p.image)}')"></div>` : ''}
-            <div class="project-body">
-              <div class="project-title">${esc(title)}</div>
-              ${status ? `<span class="project-status ${esc(p.status)}">${esc(status)}</span>` : ''}
-              ${short ? `<p class="project-short">${esc(short)}</p>` : ''}
-              ${full ? `<span class="project-toggle" data-toggle="${pid}">${esc(s('readMore'))} ↓</span>` : ''}
-              ${full ? `<div class="project-full" id="proj-${pid}">
-                ${paragraphs(full)}
-                ${awards.length ? `<div class="project-award">🏆 ${awards.map(esc).join(' · ')}</div>` : ''}
-              </div>` : ''}
-            </div>
-          </div>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
-
-  if (hasValue(member.skills)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('skills'))}</h2>
-      <div class="skills-wrap">
-        ${member.skills.map(sk => {
-          const nm = t(sk.name);
-          const lv = LEVELS_SKILL[sk.level]?.[currentLang] || '';
-          return `<span class="skill-badge">${esc(nm)}${lv ? `<span class="skill-level">${esc(lv)}</span>` : ''}</span>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
-
-  if (hasValue(member.languages)) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('languages'))}</h2>
-      <div class="languages-list">
-        ${member.languages.map(l => {
-          const nm = t(l.name);
-          const lv = LEVELS_LANG[l.level]?.[currentLang] || '';
-          return `<span class="lang-chip"><strong>${esc(nm)}</strong>${lv ? ` · ${esc(lv)}` : ''}</span>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
-
-  const social = member.social || {};
-  const contact = member.contact || {};
-  const links = [];
-  if (contact.email) links.push({ href: `mailto:${contact.email}`, label: contact.email });
-  if (contact.website) links.push({ href: contact.website, label: contact.website });
-  ['linkedin','github','twitter','facebook','instagram'].forEach(k => {
-    if (social[k]) links.push({ href: social[k], label: k[0].toUpperCase() + k.slice(1) });
-  });
-
-  if (links.length) {
-    html += `<section class="profile-section">
-      <h2>${esc(s('contact'))}</h2>
-      <div class="contact-row">
-        ${links.map(c => `<a href="${esc(c.href)}" target="_blank" rel="noopener" class="contact-btn">${esc(c.label)}</a>`).join('')}
-      </div>
-    </section>`;
-  }
-
-  container.innerHTML = html;
-
-  // Project expand toggles
-  container.querySelectorAll('.project-toggle').forEach(el => {
-    el.addEventListener('click', () => {
-      const target = document.getElementById('proj-' + el.dataset.toggle);
-      if (!target) return;
-      const open = target.classList.toggle('open');
-      el.textContent = open
-        ? `${s('readLess')} ↑`
-        : `${s('readMore')} ↓`;
+    /* زر اقرأ المزيد للمشاريع */
+    container.querySelectorAll('.project-toggle').forEach(el => {
+      el.addEventListener('click', () => {
+        const target = document.getElementById('proj-' + el.dataset.toggle);
+        if (!target) return;
+        const open = target.classList.toggle('open');
+        el.textContent = open ? `${s('readLess')} ↑` : `${s('readMore')} ↓`;
+      });
     });
-  });
 
-  // Update document title
-  document.title = `${name} — ${document.title.split('—').pop().trim()}`;
-}
+    document.title = `${name} — ${document.title.split('—').pop().trim()}`;
+
+  } catch (err) {
+    console.error('renderProfile FAILED:', err);
+    container.innerHTML = `<div class="member-empty" style="color:#dc2626">
+      <strong>حدث خطأ في عرض الصفحة</strong><br>
+      <small style="direction:ltr;display:inline-block;margin-top:10px;font-family:monospace;font-size:12px">${esc(err.message)}</small><br><br>
+      <a href="about.html" style="color:var(--accent)">← العودة</a>
+    </div>`;
+  }
+       }   
 
 /* ─── إبراز «من نحن» في القائمة عند فتح صفحة العضو ─── */
 function highlightAboutInSidebar() {
