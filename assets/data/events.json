@@ -36,5 +36,186 @@
       "image": "assets/images/events/event-2.jpg",
       "link": ""
     }
+
+    {
+      "id": "evt-003",
+      "title": {
+        "ar": "ورشات ثقافية",
+        "fr": "Ateliers culturels"
+      },
+      "description": {
+        "ar": "اكتشاف الثقافتين السورية والسويسرية، والتراث والتقاليد والتاريخ والعادات من خلال لقاءات وأنشطة ثقافية.",
+        "fr": "Découverte des cultures syrienne et suisse, du patrimoine, des traditions, de l’histoire et des coutumes à travers des rencontres et des activités culturelles."
+      },
+      "date": "2026-08-01T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-3.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-004",
+      "title": {
+        "ar": "ورشات فنية",
+        "fr": "Ateliers artistiques"
+      },
+      "description": {
+        "ar": "الرسم والتصوير والفنون التشكيلية والحرف اليدوية والأنشطة اليدوية التي تتيح للجميع التعبير عن إبداعهم.",
+        "fr": "Peinture, dessin, arts plastiques, artisanat et activités manuelles permettant à chacun d’exprimer sa créativité."
+      },
+      "date": "2026-08-05T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-4.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-005",
+      "title": {
+        "ar": "ورشات لغوية",
+        "fr": "Ateliers linguistiques"
+      },
+      "description": {
+        "ar": "دروس وأنشطة في اللغتين الفرنسية والعربية للأطفال والشباب والكبار لتعزيز التواصل والتبادل بين الثقافات.",
+        "fr": "Cours et activités de français et d’arabe pour enfants, jeunes et adultes, afin de favoriser la communication et les échanges interculturels."
+      },
+      "date": "2026-08-10T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-5.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-006",
+      "title": {
+        "ar": "ورشات موسيقى ومسرح",
+        "fr": "Ateliers de musique et de théâtre"
+      },
+      "description": {
+        "ar": "اكتشاف الموسيقى والغناء والمسرح والتعبيرات الفنية من خلال الورشات والعروض.",
+        "fr": "Découverte de la musique, du chant, du théâtre et des expressions artistiques à travers des ateliers et des spectacles."
+      },
+      "date": "2026-08-15T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-6.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-007",
+      "title": {
+        "ar": "ورشات كتابة وشعر",
+        "fr": "Ateliers d’écriture et de poésie"
+      },
+      "description": {
+        "ar": "مساحات للتعبير والإبداع حول الكتابة والأدب والقراءة والشعر.",
+        "fr": "Espaces d’expression et de création autour de l’écriture, de la littérature, de la lecture et de la poésie."
+      },
+      "date": "2026-08-20T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-7.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-008",
+      "title": {
+        "ar": "ورشات للأطفال والشباب",
+        "fr": "Ateliers pour enfants et jeunes"
+      },
+      "description": {
+        "ar": "أنشطة تعليمية وترفيهية وإبداعية تهدف إلى تنمية قدرات ومواهب وانفتاح الأجيال الشابة على الثقافات.",
+        "fr": "Activités éducatives, ludiques et créatives visant à développer les capacités, les talents et l'ouverture culturelle des jeunes générations."
+      },
+      "date": "2026-08-25T14:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-8.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-009",
+      "title": {
+        "ar": "ورشات طبخ وتقاليد طهي",
+        "fr": "Ateliers de cuisine et de traditions culinaires"
+      },
+      "description": {
+        "ar": "اكتشاف ومشاركة الأطباق والتقاليد الغذائية السورية والسويسرية في أجواء ودية وتفاعلية.",
+        "fr": "Découverte et partage des spécialités culinaires syriennes et suisses, dans un esprit de convivialité et de rencontre."
+      },
+      "date": "2026-09-01T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-9.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-010",
+      "title": {
+        "ar": "ورشات حوار بين الثقافات",
+        "fr": "Ateliers de dialogue interculturel"
+      },
+      "description": {
+        "ar": "لقاءات وتبادلات بين مختلف المجتمعات لتعزيز التفاهم المتبادل واحترام التنوع والعيش المشترك.",
+        "fr": "Rencontres et échanges entre différentes communautés pour favoriser la compréhension mutuelle, le respect de la diversité et le vivre-ensemble."
+      },
+      "date": "2026-09-05T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-10.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-011",
+      "title": {
+        "ar": "ورشات رفاه وصحة نفسية",
+        "fr": "Ateliers de bien-être et de santé mentale"
+      },
+      "description": {
+        "ar": "أنشطة اجتماعية ولقاءات ومساحات للإصغاء والمشاركة تسهم في الرفاه النفسي ومكافحة العزلة.",
+        "fr": "Activités sociales, rencontres et espaces d'écoute et de partage contribuant au bien-être psychologique et à la lutte contre l'isolement."
+      },
+      "date": "2026-09-10T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-11.jpg",
+      "link": ""
+    },
+    {
+      "id": "evt-012",
+      "title": {
+        "ar": "ورشات اندماج وتدريب",
+        "fr": "Ateliers d'intégration et de formation"
+      },
+      "description": {
+        "ar": "لقاءات إعلامية وحوارية حول الحياة في سويسرا والتدريب المهني والعمل والمشاركة في المجتمع.",
+        "fr": "Rencontres d'information et d'échange autour de la vie en Suisse, de la formation professionnelle, de l'emploi et de la participation à la société."
+      },
+      "date": "2026-09-15T18:00:00Z",
+      "location": {
+        "ar": "سويسرا",
+        "fr": "Suisse"
+      },
+      "image": "assets/images/events/event-12.jpg",
+      "link": ""
+    }
   ]
 }
