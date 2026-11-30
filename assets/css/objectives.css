@@ -1,0 +1,317 @@
+/* ═══════════════════════════════════════════════════════════════
+   Objectives — Homepage Section + Full Page
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Homepage section ── */
+.objectives-section {
+  padding: 90px 32px 80px;
+  border-top: 1px solid var(--border);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.objectives-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.objectives-header .section-title {
+  margin-bottom: 12px;
+}
+
+.objectives-header .section-text {
+  margin: 0 auto;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* ── Objective card ── */
+.objective-card {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px 24px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s,
+              border-color 0.3s;
+  overflow: hidden;
+}
+
+.objective-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.objective-num {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 18px;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  opacity: 0.08;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Inter', sans-serif;
+}
+
+.objective-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.objective-card:hover .objective-icon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.objective-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.objective-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.objective-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── CTA to full page ── */
+.objectives-cta {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Full objectives page
+   ═══════════════════════════════════════════════════════════════ */
+
+.objectives-hero {
+  padding: 80px 32px 20px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.objectives-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.objectives-hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.objectives-intro {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.objectives-intro p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+.objectives-grid.full {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 0 32px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Vision & Mission
+   ═══════════════════════════════════════════════════════════════ */
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 100px;
+}
+
+.vm-card {
+  padding: 40px 36px;
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.3s;
+}
+
+.vm-card:hover {
+  transform: translateY(-4px);
+}
+
+.vm-card.vision {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #bfdbfe;
+}
+
+.vm-card.mission {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #fcd34d;
+}
+
+[data-theme="dark"] .vm-card.vision {
+  background: linear-gradient(135deg, rgba(96,165,250,0.12) 0%, rgba(96,165,250,0.04) 100%);
+  border-color: rgba(96,165,250,0.3);
+}
+
+[data-theme="dark"] .vm-card.mission {
+  background: linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(245,158,11,0.04) 100%);
+  border-color: rgba(245,158,11,0.3);
+}
+
+.vm-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.vm-card.vision .vm-icon {
+  background: #2563eb;
+  color: #fff;
+}
+
+.vm-card.mission .vm-icon {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.vm-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.vm-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.vm-card.vision h2 {
+  color: #1e3a8a;
+}
+
+.vm-card.mission h2 {
+  color: #92400e;
+}
+
+[data-theme="dark"] .vm-card.vision h2 {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .vm-card.mission h2 {
+  color: #fcd34d;
+}
+
+.vm-card p {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #334155;
+}
+
+[data-theme="dark"] .vm-card p {
+  color: var(--text);
+  opacity: 0.88;
+}
+
+/* ── Error / loading ── */
+.objectives-error {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .objectives-section {
+    padding: 60px 20px;
+  }
+  .objectives-grid {
+    grid-template-columns: 1fr;
+  }
+  .objectives-grid.full {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+  .objectives-hero {
+    padding: 50px 20px 20px;
+  }
+  .objectives-intro {
+    padding: 0 20px;
+  }
+  .vision-mission-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px 60px;
+  }
+  .vm-card {
+    padding: 30px 24px;
+  }
+  .objective-num {
+    font-size: 2.4rem;
+  }
+}
