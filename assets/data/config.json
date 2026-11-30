@@ -24,6 +24,12 @@
                 "labelKey": "nav.events"
             },
             {
+                      "id": "objectives",
+                      "href": "objectives.html", 
+                      "icon": "target",     
+                      "labelKey": "nav.objectives"
+             },
+            {
                 "id": "about",
                 "href": "about.html",
                 "icon": "info",
