@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-30T00:00:00Z",
+  "languages_supported": ["ar", "fr"],
+
+  "title": {
+    "ar": "أهدافنا",
+    "fr": "Nos objectifs"
+  },
+
+  "subtitle": {
+    "ar": "ما نسعى إليه من خلال أنشطتنا وبرامجنا الثقافية والاجتماعية",
+    "fr": "Ce que nous visons à travers nos activités et programmes culturels et sociaux"
+  },
+
+  "intro": {
+    "ar": "الجمعية غير ربحية وغير سياسية، وتسعى إلى تحقيق الأهداف التالية:",
+    "fr": "L'association, à but non lucratif et non politique, poursuit les objectifs suivants :"
+  },
+
+  "items": [
+    {
+      "id": "obj-01",
+      "number": 1,
+      "icon": "book-open",
+      "featured": true,
+      "title": {
+        "ar": "تعزيز الثقافة والتراث السوريين",
+        "fr": "Promouvoir la culture et le patrimoine syriens"
+      },
+      "description": {
+        "ar": "الحفاظ على التراث السوري المادي وغير المادي وتعريف المجتمع السويسري به.",
+        "fr": "Préserver et faire connaître le patrimoine matériel et immatériel syrien au sein de la société suisse."
+      }
+    },
+    {
+      "id": "obj-02",
+      "number": 2,
+      "icon": "globe",
+      "featured": true,
+      "title": {
+        "ar": "تشجيع التبادل الثقافي",
+        "fr": "Favoriser les échanges culturels"
+      },
+      "description": {
+        "ar": "إبراز الثقافة السويسرية وتاريخها وفنونها، مع مدّ الجسور مع الثقافة السورية.",
+        "fr": "Valoriser la culture suisse, son histoire et ses arts, tout en créant des passerelles avec la culture syrienne."
+      }
+    },
+    {
+      "id": "obj-03",
+      "number": 3,
+      "icon": "message-circle",
+      "featured": true,
+      "title": {
+        "ar": "تعزيز الحوار والتفاهم المتبادل",
+        "fr": "Renforcer le dialogue et la compréhension mutuelle"
+      },
+      "description": {
+        "ar": "بناء روابط التواصل والتعاون والصداقة بين المجتمعين السوري والسويسري والمجتمعات الثقافية الأخرى.",
+        "fr": "Construire des liens de communication, de coopération et d'amitié entre les communautés syrienne, suisse et les autres communautés culturelles."
+      }
+    },
+    {
+      "id": "obj-04",
+      "number": 4,
+      "icon": "users",
+      "featured": true,
+      "title": {
+        "ar": "تعزيز الاندماج الاجتماعي والثقافي",
+        "fr": "Favoriser l'intégration sociale et culturelle"
+      },
+      "description": {
+        "ar": "مواكبة المهاجرين واللاجئين في اندماجهم وتشجيع مشاركتهم الفاعلة في الحياة الاجتماعية والثقافية.",
+        "fr": "Accompagner les migrants et les réfugiés dans leur intégration et encourager leur participation active à la vie sociale et culturelle."
+      }
+    },
+    {
+      "id": "obj-05",
+      "number": 5,
+      "icon": "sparkles",
+      "featured": false,
+      "title": {
+        "ar": "تشجيع المواهب والإبداع",
+        "fr": "Encourager les talents et la créativité"
+      },
+      "description": {
+        "ar": "دعم المبادرات الفنية والثقافية للأعضاء وإبراز المواهب الفردية والجماعية.",
+        "fr": "Soutenir les initiatives artistiques et culturelles des membres et promouvoir les talents individuels et collectifs."
+      }
+    },
+    {
+      "id": "obj-06",
+      "number": 6,
+      "icon": "languages",
+      "featured": false,
+      "title": {
+        "ar": "تعزيز تعلّم اللغات",
+        "fr": "Promouvoir l'apprentissage des langues"
+      },
+      "description": {
+        "ar": "تقديم دورات في اللغتين الفرنسية والعربية للأطفال والنساء والرجال من جميع الأعمار.",
+        "fr": "Proposer des cours de français et d'arabe aux enfants, aux femmes et aux hommes de tous âges."
+      }
+    },
+    {
+      "id": "obj-07",
+      "number": 7,
+      "icon": "heart-pulse",
+      "featured": false,
+      "title": {
+        "ar": "الإسهام في الراحة والصحة النفسية",
+        "fr": "Contribuer au bien-être et à la santé mentale"
+      },
+      "description": {
+        "ar": "تنظيم استشارات وورش عمل وأنشطة اجتماعية تعزز التوازن النفسي والرفاه.",
+        "fr": "Organiser des consultations, des ateliers et des activités sociales favorisant l'équilibre psychologique et le bien-être."
+      }
+    },
+    {
+      "id": "obj-08",
+      "number": 8,
+      "icon": "graduation-cap",
+      "featured": false,
+      "title": {
+        "ar": "تشجيع مشاركة الأطفال والشباب",
+        "fr": "Encourager la participation des enfants et des jeunes"
+      },
+      "description": {
+        "ar": "تطوير أنشطة تربوية وفنية وثقافية تناسب جميع الأعمار ودعم مبادرات الشباب.",
+        "fr": "Développer des activités éducatives, artistiques et culturelles adaptées à tous les âges et soutenir les initiatives de la jeunesse."
+      }
+    },
+    {
+      "id": "obj-09",
+      "number": 9,
+      "icon": "handshake",
+      "featured": false,
+      "title": {
+        "ar": "تطوير الشراكات المحلية والدولية",
+        "fr": "Développer les partenariats locaux et internationaux"
+      },
+      "description": {
+        "ar": "التعاون مع المدارس والمراكز التربوية والجمعيات والمؤسسات الثقافية.",
+        "fr": "Collaborer avec les écoles, les centres éducatifs, les associations et les institutions culturelles."
+      }
+    },
+    {
+      "id": "obj-10",
+      "number": 10,
+      "icon": "calendar-days",
+      "featured": false,
+      "title": {
+        "ar": "تنظيم فعاليات ثقافية ومجتمعية",
+        "fr": "Organiser des événements culturels et communautaires"
+      },
+      "description": {
+        "ar": "إقامة مهرجانات ولقاءات ومعارض وفعاليات تشجع التبادل بين الثقافات.",
+        "fr": "Mettre en place des festivals, des rencontres, des expositions et des manifestations favorisant les échanges interculturels."
+      }
+    },
+    {
+      "id": "obj-11",
+      "number": 11,
+      "icon": "landmark",
+      "featured": false,
+      "title": {
+        "ar": "الحفاظ على الهويات والتراث الثقافي",
+        "fr": "Préserver les identités et les patrimoines culturels"
+      },
+      "description": {
+        "ar": "احترام ثقافات المهاجرين الأصلية وتشجيع نقل التقاليد والقيم الثقافية.",
+        "fr": "Respecter les cultures d'origine des migrants et encourager la transmission des traditions et des valeurs culturelles."
+      }
+    },
+    {
+      "id": "obj-12",
+      "number": 12,
+      "icon": "coffee",
+      "featured": false,
+      "title": {
+        "ar": "إنشاء فضاء ثقافي واجتماعي",
+        "fr": "Créer un espace culturel et social"
+      },
+      "description": {
+        "ar": "تأسيس وإدارة مقهى-مطعم ثقافي غير ربحي، مخصص لاستضافة مؤتمرات ونقاشات ولقاءات وقراءات وعروض فنية.",
+        "fr": "Mettre en place et gérer un café-restaurant culturel à but non lucratif, destiné à accueillir des conférences, des débats, des rencontres, des lectures et des spectacles artistiques."
+      }
+    }
+  ],
+
+  "vision": {
+    "title": {
+      "ar": "رؤيتنا",
+      "fr": "Notre vision"
+    },
+    "content": {
+      "ar": "أن نجعل من جمعية «الملتقى السوري السويسري» فضاءً ثقافياً وإنسانياً واجتماعياً مفتوحاً للجميع، تلتقي فيه الثقافات، ويصبح فيه الاختلاف ثراءً، ويُعزِّز فيه الحوارُ التعايشَ المشترك.",
+      "fr": "Faire de l'association Rencontre Syrienne-Suisse un espace culturel, humain et social ouvert à tous, où les cultures se rencontrent, les différences deviennent une richesse et le dialogue favorise le vivre-ensemble."
+    }
+  },
+
+  "mission": {
+    "title": {
+      "ar": "رسالتنا",
+      "fr": "Notre mission"
+    },
+    "content": {
+      "ar": "مدّ جسور بين المجتمع السوري والمجتمع السويسري عبر الثقافة والفن والتعليم والحوار والتبادل الإنساني، مع تعزيز الاندماج واحترام التنوع الثقافي.",
+      "fr": "Créer des ponts entre la société syrienne et la société suisse à travers la culture, l'art, l'éducation, le dialogue et les échanges humains, tout en favorisant l'intégration et le respect de la diversité culturelle."
+    }
+  }
+}
