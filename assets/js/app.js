@@ -274,42 +274,239 @@ function bindUI() {
 /* ---------------------------------------------------------
    تحميل الفعاليات
    --------------------------------------------------------- */
+
+
+/* =========================================================
+   عرض الفعاليات — القادمة والمنتهية + العدادات التنازلية
+   ========================================================= */
+
+let _countdownInterval = null;
+
+function stopAllCountdowns() {
+  if (_countdownInterval) {
+    clearInterval(_countdownInterval);
+    _countdownInterval = null;
+  }
+}
+
 async function renderEvents() {
-  const grid = $('#eventsGrid');
-  if (!grid) return;
+  stopAllCountdowns();
+
+  const upcomingGrid = $('#eventsUpcomingGrid');
+  const pastGrid     = $('#eventsPastGrid');
+  const upcomingEmpty = $('#eventsUpcomingEmpty');
+  const pastEmpty     = $('#eventsPastEmpty');
+  const upcomingSection = $('#eventsUpcomingSection');
+  const pastSection     = $('#eventsPastSection');
+
+  // دعم الصفحة القديمة (eventsGrid) أيضاً
+  const legacyGrid = $('#eventsGrid');
+  if (!upcomingGrid && !pastGrid && !legacyGrid) return;
 
   try {
     const data = await fetchJSON('assets/data/events.json');
-    const events = (data.events || []).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+    const all  = (data.events || []).filter(ev => ev && ev.date);
 
-    if (!events.length) {
-      $('#eventsEmpty').style.display = 'block';
-      return;
+    const now = Date.now();
+    const upcoming = [];
+    const past     = [];
+
+    all.forEach(ev => {
+      const startMs = new Date(ev.date).getTime();
+      if (isNaN(startMs)) return;
+
+      // وقت الانتهاء: endDate إن وُجد، وإلا date + 24 ساعة
+      const endMs = ev.endDate
+        ? new Date(ev.endDate).getTime()
+        : startMs + 24 * 60 * 60 * 1000;
+
+      if (now < endMs) upcoming.push({ ...ev, _startMs: startMs, _endMs: endMs });
+      else             past.push({ ...ev, _startMs: startMs, _endMs: endMs });
+    });
+
+    // ترتيب: القادمة تصاعدياً (الأقرب أولاً) — المنتهية تنازلياً (الأحدث أولاً)
+    upcoming.sort((a, b) => a._startMs - b._startMs);
+    past.sort((a, b) => b._startMs - a._startMs);
+
+    // ============ عرض الأقسام ============
+    if (upcomingGrid) {
+      if (upcoming.length) {
+        upcomingGrid.innerHTML = upcoming.map(ev => buildEventCard(ev, true)).join('');
+        if (upcomingSection) upcomingSection.style.display = '';
+        if (upcomingEmpty)   upcomingEmpty.style.display = 'none';
+      } else {
+        upcomingGrid.innerHTML = '';
+        if (upcomingSection) upcomingSection.style.display = '';
+        if (upcomingEmpty)   upcomingEmpty.style.display = 'block';
+      }
     }
 
-    grid.innerHTML = events.map(ev => {
-      const title = ev.title?.[I18N.lang] || ev.title?.ar || ev.title || '';
-      const desc  = ev.description?.[I18N.lang] || ev.description?.ar || ev.description || '';
-      const loc   = ev.location?.[I18N.lang] || ev.location?.ar || ev.location || '';
-      const date  = formatDate(ev.date, I18N.lang);
-      return `
-        <article class="event-card">
-          <div class="event-image" style="background-image:url('${ev.image || ''}')"></div>
-          <div class="event-body">
-            <div class="event-date"><i data-lucide="calendar"></i>${date}</div>
-            <h3 class="event-title">${escapeHTML(title)}</h3>
-            <p class="event-desc">${escapeHTML(desc)}</p>
-            <div class="event-location"><i data-lucide="map-pin"></i>${escapeHTML(loc)}</div>
-          </div>
-        </article>`;
-    }).join('');
+    if (pastGrid) {
+      if (past.length) {
+        pastGrid.innerHTML = past.map(ev => buildEventCard(ev, false)).join('');
+        if (pastSection) pastSection.style.display = '';
+        if (pastEmpty)   pastEmpty.style.display = 'none';
+      } else {
+        pastGrid.innerHTML = '';
+        if (pastSection) pastSection.style.display = 'none';
+      }
+    }
+
+    // ============ الصفحة القديمة (احتياطي) ============
+    if (legacyGrid) {
+      const combined = [...upcoming, ...past];
+      if (combined.length) {
+        legacyGrid.innerHTML = combined.map(ev => buildEventCard(ev, ev._startMs > now)).join('');
+      } else {
+        const empty = $('#eventsEmpty');
+        if (empty) empty.style.display = 'block';
+      }
+    }
 
     if (window.lucide) window.lucide.createIcons();
+    startAllCountdowns();
+
   } catch (err) {
-    console.error(err);
-    $('#eventsEmpty').style.display = 'block';
+    console.error('renderEvents FAILED:', err);
+    if (upcomingGrid) upcomingGrid.innerHTML = `<p class="empty-msg">${getText('events.empty')}</p>`;
+    if (pastGrid)     pastGrid.innerHTML = '';
   }
 }
+
+/* بناء بطاقة فعالية واحدة */
+function buildEventCard(ev, isUpcoming) {
+  const title    = ev.title?.[I18N.lang]       || ev.title?.ar       || '';
+  const desc     = ev.description?.[I18N.lang] || ev.description?.ar || '';
+  const loc      = ev.location?.[I18N.lang]    || ev.location?.ar    || '';
+  const dateStr  = formatDate(ev.date, I18N.lang);
+  const timeStr  = formatTime(ev.date, I18N.lang);
+
+  // زر التفاصيل/الحجز
+  const linkType = ev.linkType || 'details';
+  const btnKey   = {
+    details: 'events.details',
+    booking: 'events.booking',
+    both:    'events.both',
+  }[linkType] || 'events.details';
+  const btnLabel = getText(btnKey);
+  const showBtn  = ev.link && ev.link.trim() !== '';
+  const linkHref = showBtn ? escapeHTML(ev.link) : '#';
+  const targetAttr = showBtn && /^https?:\/\//i.test(ev.link) ? 'target="_blank" rel="noopener"' : '';
+
+  // عداد — فقط للفعاليات في قسم «القادمة»
+  let countdownHtml = '';
+  if (isUpcoming) {
+    const startsInLabel = escapeHTML(getText('events.startsIn', 'Starts in'));
+    const startedLabel  = escapeHTML(getText('events.started',  'Started'));
+    const nowMs = Date.now();
+    const started = nowMs >= ev._startMs;
+    countdownHtml = `
+      <div class="event-countdown ${started ? 'started' : ''}"
+           data-target="${ev._startMs}"
+           data-starts-label="${startsInLabel}"
+           data-started-label="${startedLabel}">
+        <span class="cd-label">${started ? startedLabel : startsInLabel}</span>
+        ${started ? '' : '<span class="cd-time">…</span>'}
+      </div>`;
+  }
+
+  return `
+    <article class="event-card">
+      <div class="event-image" style="background-image:url('${escapeHTML(ev.image || '')}')">
+        ${countdownHtml}
+      </div>
+      <div class="event-body">
+        <div class="event-date">
+          <i data-lucide="calendar"></i>
+          <span>${escapeHTML(dateStr)}</span>
+        </div>
+        <div class="event-time">
+          <i data-lucide="clock"></i>
+          <span>${escapeHTML(timeStr)}</span>
+        </div>
+        <h3 class="event-title">${escapeHTML(title)}</h3>
+        <p class="event-desc">${escapeHTML(desc)}</p>
+        <div class="event-footer">
+          <div class="event-location">
+            <i data-lucide="map-pin"></i>
+            <span>${escapeHTML(loc)}</span>
+          </div>
+          ${showBtn ? `<a href="${linkHref}" ${targetAttr} class="event-btn">${escapeHTML(btnLabel)}</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+}
+
+/* تشغيل جميع العدادات التنازلية */
+function startAllCountdowns() {
+  stopAllCountdowns();
+
+  function tick() {
+    const now = Date.now();
+    document.querySelectorAll('.event-countdown[data-target]').forEach(el => {
+      if (el.classList.contains('started')) return;
+
+      const target = parseInt(el.dataset.target, 10);
+      const diff   = target - now;
+
+      if (diff <= 0) {
+        el.classList.add('started');
+        el.innerHTML = `<span class="cd-label">${el.dataset.startedLabel}</span>`;
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+
+      let display;
+      if (I18N.lang === 'ar') {
+        if (days > 0)       display = `${days} يوم ${hours} ساعة`;
+        else if (hours > 0) display = `${hours} ساعة ${mins} دقيقة`;
+        else if (mins > 0)  display = `${mins} دقيقة ${secs} ثانية`;
+        else                display = `${secs} ثانية`;
+      } else {
+        if (days > 0)       display = `${days}j ${hours}h`;
+        else if (hours > 0) display = `${hours}h ${mins}m`;
+        else if (mins > 0)  display = `${mins}m ${secs}s`;
+        else                display = `${secs}s`;
+      }
+
+      const timeEl = el.querySelector('.cd-time');
+      if (timeEl) timeEl.textContent = display;
+    });
+  }
+
+  tick();
+  _countdownInterval = setInterval(tick, 1000);
+}
+
+/* تنسيق التاريخ بتوقيت سويسرا */
+function formatDate(iso, lang) {
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'fr-CH', {
+      year: 'numeric', month: 'long', day: 'numeric',
+      timeZone: 'Europe/Zurich',
+    }).format(d);
+  } catch { return iso; }
+}
+
+/* تنسيق الوقت بتوقيت سويسرا */
+function formatTime(iso, lang) {
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'fr-CH', {
+      hour: '2-digit', minute: '2-digit',
+      timeZone: 'Europe/Zurich',
+    }).format(d);
+  } catch { return ''; }
+}
+
+
 
 function formatDate(iso, lang) {
   try {
