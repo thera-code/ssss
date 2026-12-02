@@ -50,10 +50,25 @@
       <p class="page-subtitle" data-i18n="events.subtitle">اكتشف أنشطتنا القادمة</p>
     </section>
 
+
     <section class="events-section container">
-      <div class="events-grid" id="eventsGrid"></div>
-      <p class="empty-msg" id="eventsEmpty" style="display:none" data-i18n="events.empty">لا توجد فعاليات حالياً</p>
+
+  <!-- قسم الفعاليات القادمة -->
+  <div class="events-group" id="eventsUpcomingSection">
+    <h2 class="events-group-title" data-i18n="events.upcoming">الفعاليات القادمة</h2>
+    <div class="events-grid" id="eventsUpcomingGrid"></div>
+    <p class="empty-msg" id="eventsUpcomingEmpty" style="display:none" data-i18n="events.upcomingEmpty">لا توجد فعاليات قادمة حالياً</p>
+  </div>
+
+  <!-- قسم الفعاليات المنتهية -->
+  <div class="events-group past" id="eventsPastSection" style="display:none">
+    <h2 class="events-group-title" data-i18n="events.past">الفعاليات المنتهية</h2>
+    <div class="events-grid" id="eventsPastGrid"></div>
+    <p class="empty-msg" id="eventsPastEmpty" style="display:none" data-i18n="events.empty">لا توجد فعاليات منتهية</p>
+  </div>
+
     </section>
+    
 
     <footer class="footer">
       <div class="footer-inner">
