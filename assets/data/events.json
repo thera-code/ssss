@@ -1,7 +1,7 @@
 {
   "events": [
     {
-      "id": "evt-001",
+           "id": "evt-001",
       "title": {
         "ar": "أمسية ثقافية سورية سويسرية",
         "fr": "Soirée culturelle syro-suisse"
@@ -10,13 +10,15 @@
         "ar": "أمسية تعريفية تجمع بين الفن والموسيقى والمطبخ السوري والسويسري، مع فقرات فنية وموسيقية.",
         "fr": "Une soirée de découverte mêlant art, musique et gastronomie syrienne et suisse, avec des performances artistiques."
       },
-      "date": "2026-06-15T18:00:00Z",
+      "date": "2026-06-15T18:00:00+02:00",
+      "endDate": "2026-06-15T22:00:00+02:00",
       "location": {
         "ar": "جنيف - سويسرا",
         "fr": "Genève - Suisse"
       },
       "image": "assets/images/events/event-1.jpg",
-      "link": ""
+      "link": "",
+      "linkType": "details"
     },
     {
       "id": "evt-002",
@@ -28,13 +30,15 @@
         "ar": "ورشة تفاعلية للأطفال لتعريفهم بالثقافتين السورية والسويسرية من خلال الأنشطة الفنية.",
         "fr": "Un atelier interactif pour initier les enfants aux cultures syrienne et suisse à travers des activités artistiques."
       },
-      "date": "2026-07-20T14:00:00Z",
+      "date": "2026-07-20T14:00:00+02:00",
+      "endDate": "2026-07-20T17:00:00+02:00",
       "location": {
         "ar": "زيوريخ - سويسرا",
         "fr": "Zurich - Suisse"
       },
       "image": "assets/images/events/event-2.jpg",
-      "link": ""
+      "link": "",
+      "linkType": "both"
     },
 
     {
