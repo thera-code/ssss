@@ -221,5 +221,27 @@
       "image": "assets/images/events/event-12.jpg",
       "link": ""
     }
+
+    {
+  "id": "evt-013",
+  "title": {
+    "ar": "التجربة",
+    "fr": "L'Expérience"
+  },
+  "description": {
+    "ar": "فعالية تجريبية تفاعلية للتعرف على أنشطة وورشات اللقاء السوري السويسري القادمة.",
+    "fr": "Un événement expérimental et interactif pour découvrir les prochaines activités et ateliers de la Rencontre Syrienne-Suisse."
+  },
+  "date": "2026-12-05T18:00:00+01:00",
+  "endDate": "2026-12-05T21:00:00+01:00",
+  "location": {
+    "ar": "جنيف - سويسرا",
+    "fr": "Genève - Suisse"
+  },
+  "image": "assets/images/events/event-2.jpg",
+  "link": "https://www.instagram.com/thera_code",
+  "linkType": "details"
+},
+
   ]
 }
