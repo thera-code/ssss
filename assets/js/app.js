@@ -127,6 +127,7 @@ async function loadLanguage(lang) {
   updateLangUI();
   translatePage();
   renderDynamic();
+  renderEvents();   // ← جديد: يعيد بناء البطاقات عند تغيير اللغة
 }
 
 function translatePage() {
